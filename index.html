@@ -12,7 +12,13 @@
     <main class="todo-card">
       <header class="card-header">
         <p class="eyebrow">每日整理</p>
-        <h1>待辦清單</h1>
+        <div class="heading-row">
+          <h1>待辦清單</h1>
+          <button class="theme-toggle" id="theme-toggle" type="button">
+            <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
+            <span id="theme-label"></span>
+          </button>
+        </div>
         <p class="subtitle">把想完成的事，一件一件做好。</p>
       </header>
 
@@ -29,6 +35,32 @@
         >
         <button class="add-button" type="submit">新增</button>
       </form>
+
+      <div
+        class="filter-group"
+        id="filter-group"
+        role="group"
+        aria-label="篩選待辦事項"
+      >
+        <button
+          class="filter-button is-selected"
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+        >全部</button>
+        <button
+          class="filter-button"
+          type="button"
+          data-filter="active"
+          aria-pressed="false"
+        >未完成</button>
+        <button
+          class="filter-button"
+          type="button"
+          data-filter="completed"
+          aria-pressed="false"
+        >已完成</button>
+      </div>
 
       <p class="storage-message" id="storage-message" role="status" aria-live="polite"></p>
       <ul class="todo-list" id="todo-list" aria-label="待辦事項"></ul>

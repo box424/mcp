@@ -11,35 +11,11 @@
   --color-danger: #d65063;
   --color-danger-hover: #b83c4e;
   --color-focus: #aaa4ff;
-  --color-on-primary: #ffffff;
   --color-input: #fcfcfe;
   --color-placeholder: #a5aabb;
   --color-item-hover: #fbfbfe;
   --color-danger-surface: #fff0f2;
-  --color-card-border: rgb(231 233 241 / 75%);
   --shadow-card: 0 16px 48px rgb(34 42 74 / 9%);
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-  --color-page: #171923;
-  --color-card: #222532;
-  --color-text: #edf0f7;
-  --color-muted: #a2a9bb;
-  --color-primary: #a49bff;
-  --color-primary-hover: #b6afff;
-  --color-border: #3a3e4d;
-  --color-completed: #858b9b;
-  --color-danger: #ff8b9b;
-  --color-danger-hover: #ffabb6;
-  --color-focus: #8c82ff;
-  --color-on-primary: #19172e;
-  --color-input: #1b1e29;
-  --color-placeholder: #81889a;
-  --color-item-hover: #292d3b;
-  --color-danger-surface: #432a34;
-  --color-card-border: #3a3e4d;
-  --shadow-card: 0 16px 48px rgb(0 0 0 / 28%);
 }
 
 * {
@@ -67,7 +43,7 @@ input {
 .todo-card {
   width: min(100%, 520px);
   padding: 36px;
-  border: 1px solid var(--color-card-border);
+  border: 1px solid var(--color-border);
   border-radius: 20px;
   background: var(--color-card);
   box-shadow: var(--shadow-card);
@@ -75,13 +51,6 @@ input {
 
 .card-header {
   margin-bottom: 28px;
-}
-
-.heading-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
 }
 
 .eyebrow {
@@ -96,36 +65,6 @@ h1 {
   margin: 0;
   font-size: 2rem;
   letter-spacing: 0.04em;
-}
-
-.theme-toggle {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 9px;
-  background: var(--color-input);
-  color: var(--color-text);
-  font-size: 0.82rem;
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.theme-toggle:hover {
-  border-color: var(--color-primary);
-}
-
-.theme-toggle:focus-visible,
-.filter-button:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-.theme-icon {
-  font-size: 1rem;
-  line-height: 1;
 }
 
 .subtitle {
@@ -165,7 +104,7 @@ h1 {
   border: 0;
   border-radius: 10px;
   background: var(--color-primary);
-  color: var(--color-on-primary);
+  color: #ffffff;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 150ms ease, transform 150ms ease;
@@ -184,38 +123,6 @@ h1 {
 .todo-checkbox:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
-}
-
-.filter-group {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.filter-button {
-  padding: 7px 13px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-card);
-  color: var(--color-muted);
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
-}
-
-.filter-button:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.filter-button.is-selected {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 700;
 }
 
 .storage-message {
@@ -242,7 +149,7 @@ h1 {
   border: 1px dashed var(--color-border);
   border-radius: 12px;
   color: var(--color-muted);
-  content: attr(data-empty-message);
+  content: "還沒有任何待辦事項,新增一個吧!";
   text-align: center;
 }
 
@@ -329,12 +236,6 @@ h1 {
 
   h1 {
     font-size: 1.75rem;
-  }
-
-  .theme-toggle {
-    gap: 5px;
-    padding: 7px 8px;
-    font-size: 0.75rem;
   }
 
   .add-button {
